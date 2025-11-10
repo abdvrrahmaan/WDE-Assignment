@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Website</title>
+  <style>
+    /* ===== Basic Styles ===== */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 15px 0;
+    }
+
+    nav ul {
+      list-style-type: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: #ff9800;
+    }
+
+    section {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      margin-top: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      border-bottom: 2px solid #333;
+      padding-bottom: 5px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 10px 0 5px;
+    }
+
+    input, textarea, button {
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #333;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation Menu ===== -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Product Items</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Home Section ===== -->
+  <section id="home">
+    <h2>Welcome to Our Store</h2>
+    <p>Explore our wide range of products and enjoy a seamless shopping experience!</p>
+  </section>
+
+  <!-- ===== Product Section ===== -->
+  <section id="products">
+    <h2>Product Items</h2>
+    <ul>
+      <li>Product 1 - $100</li>
+      <li>Product 2 - $150</li>
+      <li>Product 3 - $200</li>
+    </ul>
+  </section>
+
+  <!-- ===== User Registration Form ===== -->
+  <section id="register">
+    <h2>User Registration</h2>
+    <form id="registerForm">
+      <label for="regName">Full Name</label>
+      <input type="text" id="regName" placeholder="Enter your name" required>
+
+      <label for="regEmail">Email</label>
+      <input type="email" id="regEmail" placeholder="Enter your email" required>
+
+      <label for="regPassword">Password</label>
+      <input type="password" id="regPassword" placeholder="Enter password" required minlength="6">
+
+      <button type="submit">Register</button>
+    </form>
+    <p id="regMsg"></p>
+  </section>
+
+  <!-- ===== Login Form ===== -->
+  <section id="login">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+      <button type="submit">Login</button>
+    </form>
+    <p id="loginMsg"></p>
+  </section>
+
+  <!-- ===== Orders List ===== -->
+  <section id="orders">
+    <h2>My Orders</h2>
+    <ul>
+      <li>Order #001 - Delivered</li>
+      <li>Order #002 - In Transit</li>
+      <li>Order #003 - Cancelled</li>
+    </ul>
+  </section>
+
+  <!-- ===== Wishlist ===== -->
+  <section id="wishlist">
+    <h2>Wishlist</h2>
+    <ul>
+      <li>Product 4 - $250</li>
+      <li>Product 5 - $300</li>
+    </ul>
+  </section>
+
+  <!-- ===== Comments & Reviews ===== -->
+  <section id="reviews">
+    <h2>Comments & Reviews</h2>
+    <ul>
+      <li><strong>John:</strong> Great quality products!</li>
+      <li><strong>Maria:</strong> Fast delivery and helpful support!</li>
+    </ul>
+  </section>
+
+  <!-- ===== Customer Care ===== -->
+  <section id="customer-care">
+    <h2>Customer Care</h2>
+    <p>Need help? Contact our 24/7 support team.</p>
+    <p>Email: support@example.com | Phone: +1 234 567 890</p>
+  </section>
+
+  <!-- ===== Reporting Options ===== -->
+  <section id="report">
+    <h2>Report a Problem</h2>
+    <form>
+      <label for="issue">Describe your issue</label>
+      <textarea id="issue" rows="4" placeholder="Enter issue details"></textarea>
+      <button type="submit">Submit Report</button>
+    </form>
+  </section>
+
+  <!-- ===== About Us ===== -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We are a leading e-commerce platform dedicated to offering the best online shopping experience.</p>
+  </section>
+
+  <!-- ===== Contact Us ===== -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: contact@example.com</p>
+    <p>Phone: +1 987 654 321</p>
+  </section>
+
+  <script>
+    // ===== Registration Form Validation =====
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let name = document.getElementById("regName").value.trim();
+      let email = document.getElementById("regEmail").value.trim();
+      let password = document.getElementById("regPassword").value;
+
+      if (!name || !email || !password) {
+        document.getElementById("regMsg").textContent = "All fields are required.";
+        document.getElementById("regMsg").style.color = "red";
+      } else if (password.length < 6) {
+        document.getElementById("regMsg").textContent = "Password must be at least 6 characters.";
+        document.getElementById("regMsg").style.color = "red";
+      } else {
+        document.getElementById("regMsg").textContent = "Registration successful!";
+        document.getElementById("regMsg").style.color = "green";
+      }
+    });
+
+    // ===== Login Form Validation =====
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let email = document.getElementById("loginEmail").value.trim();
+      let password = document.getElementById("loginPassword").value;
+
+      if (!email || !password) {
+        document.getElementById("loginMsg").textContent = "Please fill out all fields.";
+        document.getElementById("loginMsg").style.color = "red";
+      } else {
+        document.getElementById("loginMsg").textContent = "Login successful!";
+        document.getElementById("loginMsg").style.color = "green";
+      }
+    });
+  </script>
+
+</body>
+</html>
